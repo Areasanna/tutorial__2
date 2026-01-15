@@ -12,4 +12,4 @@ public class SelectionSort {
             vetor[i] = temp;
         }
     }
-}
+    }

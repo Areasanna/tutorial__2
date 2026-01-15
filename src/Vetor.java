@@ -67,14 +67,10 @@ public class Vetor {
     public void sort(SortType sortType) {
         switch (sortType) {
             case BUBBLE:
-                // Certifique-se de que as classes abaixo existam no seu projeto
-                // BubbleSort.sort(elementos, tamanho);
                 break;
             case INSERTION:
-                // InsertionSort.sort(elementos, tamanho);
                 break;
             case SELECTION:
-                // SelectionSort.sort(elementos, tamanho);
                 break;
             default:
                 throw new IllegalArgumentException("Tipo de ordenação inválido!");
