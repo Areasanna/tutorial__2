@@ -1,3 +1,5 @@
+package util;
+
 public class SelectionSort {
     public static void sort(Integer[] vetor, int size) {
         for (int i = 0; i < size - 1; i++) {
@@ -12,4 +14,4 @@ public class SelectionSort {
             vetor[i] = temp;
         }
     }
-    }
+}

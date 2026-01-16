@@ -1,3 +1,5 @@
+package util;
+
 public class InsertionSort {
     public static void sort(Integer[] vetor, int size) {
         for (int i = 1; i < size; i++) {
