@@ -1,5 +1,10 @@
+import util.BubbleSort;
+import util.InsertionSort;
+import util.SelectionSort;
+import util.SortType;
+
 public class Vetor {
-    private Integer[] elementos;
+    private final Integer[] elementos;
     private int tamanho;
 
     public Vetor(int capacidade) {
@@ -21,14 +26,14 @@ public class Vetor {
         return this.tamanho;
     }
 
-    public Integer buscar(int i) {
+    public Integer busca(int i) {
         if (!(i >= 0 && i < tamanho)) {
             throw new IllegalArgumentException("Posição inválida.");
         }
         return this.elementos[i];
     }
 
-    public int busca(Integer elemento) {
+    public int encontraPosicao(Integer elemento) {
         for (int i = 0; i < this.tamanho; i++) {
             if (this.elementos[i].equals(elemento)) {
                 return i;
@@ -47,7 +52,7 @@ public class Vetor {
         this.tamanho--;
         this.elementos[tamanho] = null;
     }
-
+    // Método adiciona(int posicao, Integer elemento) não implementado corretamente
     public boolean adiciona(int posicao, Integer elemento) {
         if (posicao < 0 || posicao >= this.elementos.length) {
             throw new IllegalArgumentException("Posição inválida para sobrescrita.");
@@ -57,20 +62,16 @@ public class Vetor {
         return true;
     }
 
-
-    public enum SortType {
-        BUBBLE,
-        INSERTION,
-        SELECTION
-    }
-
-    public void sort(SortType sortType) {
+    public void ordena(SortType sortType) {
         switch (sortType) {
             case BUBBLE:
+                BubbleSort.sort(elementos, tamanho);
                 break;
             case INSERTION:
+                InsertionSort.sort(elementos, tamanho);
                 break;
             case SELECTION:
+                SelectionSort.sort(elementos, tamanho);
                 break;
             default:
                 throw new IllegalArgumentException("Tipo de ordenação inválido!");
@@ -94,6 +95,7 @@ public class Vetor {
         }
         return -1;
     }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();

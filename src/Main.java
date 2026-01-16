@@ -1,7 +1,8 @@
+import util.InsertionSort;
+import util.SortType;
+
 import java.util.Arrays;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
         Vetor lista = new Vetor(5);
@@ -21,23 +22,23 @@ public class Main {
         lista.remove(0);
         System.out.println(lista);
 
-        lista.adiciona(0,1);
+        lista.adiciona(0, 1);
         System.out.println(lista);
 
-        Vetor.SortType algoritmo;
-        if(lista.tamanho()< 10){
-            algoritmo = Vetor.SortType.INSERTION;
-        }else if (lista.tamanho() < 50){
-            algoritmo = Vetor.SortType.SELECTION;
-        }else {
-            algoritmo = Vetor.SortType.BUBBLE;
+        SortType algoritmo;
+        if (lista.tamanho() < 10) {
+            algoritmo = SortType.INSERTION;
+        } else if (lista.tamanho() < 50) {
+            algoritmo = SortType.SELECTION;
+        } else {
+            algoritmo = SortType.BUBBLE;
         }
-        System.out.println("Usando: "+ algoritmo);
-        lista.sort(algoritmo);
-        System.out.println("Resusltado: "+lista);
+        System.out.println("Usando: " + algoritmo);
+        lista.ordena(algoritmo);
+        System.out.println("Resusltado: " + lista);
 
-        Integer[] listas = {25,42,7,8,9,5,4,23,12};
-        System.out.println("Antes: "+ Arrays.toString(listas));
+        Integer[] listas = {25, 42, 7, 8, 9, 5, 4, 23, 12};
+        System.out.println("Antes: " + Arrays.toString(listas));
 
         //BubbleSort.sort(listas, listas.length);
         InsertionSort.sort(listas, listas.length);
@@ -52,8 +53,5 @@ public class Main {
         } else {
             System.out.println("Erro: Elemento " + numeroEncontrado + " não encontrado no vetor.");
         }
-
-
-
     }
 }

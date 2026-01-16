@@ -1,4 +1,4 @@
-import javax.naming.PartialResultException;
+package util;
 
 public class BubbleSort {
     public static void sort(Integer[] array, int size) {
